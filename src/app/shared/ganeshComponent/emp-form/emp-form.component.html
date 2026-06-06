@@ -1,0 +1,184 @@
+<div class="container">
+  <div class="col-md-6 offset-md-3">
+    <div class="card ">
+      <div class="card-body">
+
+        <form #EmpForm="ngForm" (ngSubmit)="OnsubForm(EmpForm)">
+
+          <!-- Employee Name -->
+          <div class="form-group mb-3">
+            <label><b>Employee Name</b></label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="EmpName"
+              name="EmployeeName"
+              ngModel
+              #EmployeeName="ngModel"
+              required>
+
+            <small
+              class="text-danger"
+              *ngIf="EmployeeName.invalid && EmployeeName.touched">
+
+              Employee Name is required.
+
+            </small>
+          </div>
+
+          <!-- Employee ID -->
+          <div class="form-group mb-3">
+            <label><b>Employee ID</b></label>
+
+            <input
+              type="text"
+              class="form-control"
+              placeholder="EmpID"
+              name="EmpID"
+              ngModel
+              #EmpID="ngModel"
+              required
+              pattern="^[0-9]{4}$">
+
+            <small
+              class="text-danger"
+              *ngIf="EmpID.errors?.['required'] && EmpID.touched">
+
+              Employee ID is required.
+
+            </small>
+
+            <small
+              class="text-danger"
+              *ngIf="EmpID.errors?.['pattern'] && EmpID.dirty">
+
+              Employee ID must be 4 digits.
+
+            </small>
+          </div>
+
+          <!-- Leave Type -->
+          <div class="form-group mb-3">
+            <label><b>Leave Type</b></label>
+
+            <select
+              class="form-control"
+              name="LeaveType"
+              ngModel
+              #LeaveType="ngModel"
+              required>
+
+              <option value="">Select Leave Type</option>
+              <option>Casual Leave</option>
+              <option>Sick Leave</option>
+              <option>Annual Leave</option>
+              <option>Emergency Leave</option>
+
+            </select>
+
+            <small
+              class="text-danger"
+              *ngIf="LeaveType.invalid && LeaveType.touched">
+
+              Leave Type is required.
+
+            </small>
+          </div>
+
+          <!-- From Date -->
+          <div class="form-group mb-3">
+            <label><b>From Date</b></label>
+
+            <input
+              type="date"
+              class="form-control"
+              name="fromDate"
+              [(ngModel)]="fromDateValue"
+              #fromDate="ngModel"
+              required>
+
+            <small
+              class="text-danger"
+              *ngIf="fromDate.invalid && fromDate.touched">
+
+              From Date is required.
+
+            </small>
+          </div>
+
+          <!-- To Date -->
+          <div class="form-group mb-3">
+            <label><b>To Date</b></label>
+
+            <input
+              type="date"
+              class="form-control"
+              name="toDate"
+              [(ngModel)]="toDateValue"
+              #toDate="ngModel"
+              required>
+
+            <small
+              class="text-danger"
+              *ngIf="toDate.invalid && toDate.touched">
+
+              To Date is required.
+
+            </small>
+
+            <small
+              class="text-danger"
+              *ngIf="toDateValue && fromDateValue && toDateValue < fromDateValue">
+
+              To Date cannot be less than From Date.
+
+            </small>
+          </div>
+
+          <!-- Reason -->
+          <div class="form-group mb-3">
+            <label><b>Reason</b></label>
+
+            <textarea
+              rows="4"
+              class="form-control"
+              name="Reason"
+              ngModel
+              #Reason="ngModel"
+              required
+              minlength="20">
+            </textarea>
+
+            <small
+              class="text-danger"
+              *ngIf="Reason.errors?.['required'] && Reason.touched">
+
+              Reason is required.
+
+            </small>
+
+            <small
+              class="text-danger"
+              *ngIf="Reason.errors?.['minlength'] && Reason.touched">
+
+              Minimum 20 characters required.
+
+            </small>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary w-100"
+            [disabled]="EmpForm.invalid || (toDateValue < fromDateValue)">
+
+            Submit Form
+
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
